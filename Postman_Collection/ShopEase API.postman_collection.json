@@ -1,0 +1,3426 @@
+{
+  "info": {
+    "_postman_id": "33ae6e36-5a9f-4a72-8779-902ef1adb01a",
+    "name": "ShopEase API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51445895"
+  },
+  "item": [
+    {
+      "name": "Products API Test Cases",
+      "item": [
+        {
+          "name": "TC_PROD_01 – GET /products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an array\", () => {\r",
+                  "    pm.expect(pm.response.json()).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Each product has mandatory fields with correct types\", () => {\r",
+                  "    const products = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(products.length).to.be.greaterThan(0);\r",
+                  "\r",
+                  "    products.forEach(product => {\r",
+                  "        pm.expect(product).to.have.property(\"id\").that.is.a(\"number\");\r",
+                  "        pm.expect(product).to.have.property(\"title\").that.is.a(\"string\");\r",
+                  "        pm.expect(product).to.have.property(\"price\").that.is.a(\"number\");\r",
+                  "        pm.expect(product).to.have.property(\"description\").that.is.a(\"string\");\r",
+                  "        pm.expect(product).to.have.property(\"category\").that.is.a(\"string\");\r",
+                  "        pm.expect(product).to.have.property(\"image\").that.is.a(\"string\");\r",
+                  "    });\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/products",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_PROD_01 – GET /products",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/products",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "products"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 17:10:17 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"2990-lZ2o94A2EDKiYW3/6/3oI74HHkw\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=pQVX%2BdFFppKgsUjW6BzcF1kDIRmEFXPTq2Pi2oX4ffpQuXCYvgq8xwNB5SmQaYBlg0SxTJ6jm95pTzqEbIDPkkcoP9KA8xgiVSE%2FQ5uitNhoc8JI1TJfDq1o\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c521a32995b6858-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"title\": \"Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops\",\n        \"price\": 109.95,\n        \"description\": \"Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday\",\n        \"category\": \"men's clothing\",\n        \"image\": \"https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png\",\n        \"rating\": {\n            \"rate\": 3.9,\n            \"count\": 120\n        }\n    },\n    {\n        \"id\": 2,\n        \"title\": \"Mens Casual Premium Slim Fit T-Shirts \",\n        \"price\": 22.3,\n        \"description\": \"Slim-fitting style, contrast raglan long sleeve, three-button henley placket, light weight & soft fabric for breathable and comfortable wearing. And Solid stitched shirts with round neck made for durability and a great fit for casual fashion wear and diehard baseball fans. The Henley style round neckline includes a three-button placket.\",\n        \"category\": \"men's clothing\",\n        \"image\": \"https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_t.png\",\n        \"rating\": {\n            \"rate\": 4.1,\n            \"count\": 259\n        }\n    },\n    {\n        \"id\": 3,\n        \"title\": \"Mens Cotton Jacket\",\n        \"price\": 55.99,\n        \"description\": \"great outerwear jackets for Spring/Autumn/Winter, suitable for many occasions, such as working, hiking, camping, mountain/rock climbing, cycling, traveling or other outdoors. Good gift choice for you or your family member. A warm hearted love to Father, husband or son in this thanksgiving or Christmas Day.\",\n        \"category\": \"men's clothing\",\n        \"image\": \"https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_t.png\",\n        \"rating\": {\n            \"rate\": 4.7,\n            \"count\": 500\n        }\n    },\n    {\n        \"id\": 4,\n        \"title\": \"Mens Casual Slim Fit\",\n        \"price\": 15.99,\n        \"description\": \"The color could be slightly different between on the screen and in practice. / Please note that body builds vary by person, therefore, detailed size information should be reviewed below on the product description.\",\n        \"category\": \"men's clothing\",\n        \"image\": \"https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png\",\n        \"rating\": {\n            \"rate\": 2.1,\n            \"count\": 430\n        }\n    },\n    {\n        \"id\": 5,\n        \"title\": \"John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet\",\n        \"price\": 695,\n        \"description\": \"From our Legends Collection, the Naga was inspired by the mythical water dragon that protects the ocean's pearl. Wear facing inward to be bestowed with love and abundance, or outward for protection.\",\n        \"category\": \"jewelery\",\n        \"image\": \"https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_t.png\",\n        \"rating\": {\n            \"rate\": 4.6,\n            \"count\": 400\n        }\n    },\n    {\n        \"id\": 6,\n        \"title\": \"Solid Gold Petite Micropave \",\n        \"price\": 168,\n        \"description\": \"Satisfaction Guaranteed. Return or exchange any order within 30 days.Designed and sold by Hafeez Center in the United States. Satisfaction Guaranteed. Return or exchange any order within 30 days.\",\n        \"category\": \"jewelery\",\n        \"image\": \"https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_t.png\",\n        \"rating\": {\n            \"rate\": 3.9,\n            \"count\": 70\n        }\n    },\n    {\n        \"id\": 7,\n        \"title\": \"White Gold Plated Princess\",\n        \"price\": 9.99,\n        \"description\": \"Classic Created Wedding Engagement Solitaire Diamond Promise Ring for Her. Gifts to spoil your love more for Engagement, Wedding, Anniversary, Valentine's Day...\",\n        \"category\": \"jewelery\",\n        \"image\": \"https://fakestoreapi.com/img/71YAIFU48IL._AC_UL640_QL65_ML3_t.png\",\n        \"rating\": {\n            \"rate\": 3,\n            \"count\": 400\n        }\n    },\n    {\n        \"id\": 8,\n        \"title\": \"Pierced Owl Rose Gold Plated Stainless Steel Double\",\n        \"price\": 10.99,\n        \"description\": \"Rose Gold Plated Double Flared Tunnel Plug Earrings. Made of 316L Stainless Steel\",\n        \"category\": \"jewelery\",\n        \"image\": \"https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_QL65_ML3_t.png\",\n        \"rating\": {\n            \"rate\": 1.9,\n            \"count\": 100\n        }\n    },\n    {\n        \"id\": 9,\n        \"title\": \"WD 2TB Elements Portable External Hard Drive - USB 3.0 \",\n        \"price\": 64,\n        \"description\": \"USB 3.0 and USB 2.0 Compatibility Fast data transfers Improve PC Performance High Capacity; Compatibility Formatted NTFS for Windows 10, Windows 8.1, Windows 7; Reformatting may be required for other operating systems; Compatibility may vary depending on user’s hardware configuration and operating system\",\n        \"category\": \"electronics\",\n        \"image\": \"https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_t.png\",\n        \"rating\": {\n            \"rate\": 3.3,\n            \"count\": 203\n        }\n    },\n    {\n        \"id\": 10,\n        \"title\": \"SanDisk SSD PLUS 1TB Internal SSD - SATA III 6 Gb/s\",\n        \"price\": 109,\n        \"description\": \"Easy upgrade for faster boot up, shutdown, application load and response (As compared to 5400 RPM SATA 2.5” hard drive; Based on published specifications and internal benchmarking tests using PCMark vantage scores) Boosts burst write performance, making it ideal for typical PC workloads The perfect balance of performance and reliability Read/write speeds of up to 535MB/s/450MB/s (Based on internal testing; Performance may vary depending upon drive capacity, host device, OS and application.)\",\n        \"category\": \"electronics\",\n        \"image\": \"https://fakestoreapi.com/img/61U7T1koQqL._AC_SX679_t.png\",\n        \"rating\": {\n            \"rate\": 2.9,\n            \"count\": 470\n        }\n    },\n    {\n        \"id\": 11,\n        \"title\": \"Silicon Power 256GB SSD 3D NAND A55 SLC Cache Performance Boost SATA III 2.5\",\n        \"price\": 109,\n        \"description\": \"3D NAND flash are applied to deliver high transfer speeds Remarkable transfer speeds that enable faster bootup and improved overall system performance. The advanced SLC Cache Technology allows performance boost and longer lifespan 7mm slim design suitable for Ultrabooks and Ultra-slim notebooks. Supports TRIM command, Garbage Collection technology, RAID, and ECC (Error Checking & Correction) to provide the optimized performance and enhanced reliability.\",\n        \"category\": \"electronics\",\n        \"image\": \"https://fakestoreapi.com/img/71kWymZ+c+L._AC_SX679_t.png\",\n        \"rating\": {\n            \"rate\": 4.8,\n            \"count\": 319\n        }\n    },\n    {\n        \"id\": 12,\n        \"title\": \"WD 4TB Gaming Drive Works with Playstation 4 Portable External Hard Drive\",\n        \"price\": 114,\n        \"description\": \"Expand your PS4 gaming experience, Play anywhere Fast and easy, setup Sleek design with high capacity, 3-year manufacturer's limited warranty\",\n        \"category\": \"electronics\",\n        \"image\": \"https://fakestoreapi.com/img/61mtL65D4cL._AC_SX679_t.png\",\n        \"rating\": {\n            \"rate\": 4.8,\n            \"count\": 400\n        }\n    },\n    {\n        \"id\": 13,\n        \"title\": \"Acer SB220Q bi 21.5 inches Full HD (1920 x 1080) IPS Ultra-Thin\",\n        \"price\": 599,\n        \"description\": \"21. 5 inches Full HD (1920 x 1080) widescreen IPS display And Radeon free Sync technology. No compatibility for VESA Mount Refresh Rate: 75Hz - Using HDMI port Zero-frame design | ultra-thin | 4ms response time | IPS panel Aspect ratio - 16: 9. Color Supported - 16. 7 million colors. Brightness - 250 nit Tilt angle -5 degree to 15 degree. Horizontal viewing angle-178 degree. Vertical viewing angle-178 degree 75 hertz\",\n        \"category\": \"electronics\",\n        \"image\": \"https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_t.png\",\n        \"rating\": {\n            \"rate\": 2.9,\n            \"count\": 250\n        }\n    },\n    {\n        \"id\": 14,\n        \"title\": \"Samsung 49-Inch CHG90 144Hz Curved Gaming Monitor (LC49HG90DMNXZA) – Super Ultrawide Screen QLED \",\n        \"price\": 999.99,\n        \"description\": \"49 INCH SUPER ULTRAWIDE 32:9 CURVED GAMING MONITOR with dual 27 inch screen side by side QUANTUM DOT (QLED) TECHNOLOGY, HDR support and factory calibration provides stunningly realistic and accurate color and contrast 144HZ HIGH REFRESH RATE and 1ms ultra fast response time work to eliminate motion blur, ghosting, and reduce input lag\",\n        \"category\": \"electronics\",\n        \"image\": \"https://fakestoreapi.com/img/81Zt42ioCgL._AC_SX679_t.png\",\n        \"rating\": {\n            \"rate\": 2.2,\n            \"count\": 140\n        }\n    },\n    {\n        \"id\": 15,\n        \"title\": \"BIYLACLESEN Women's 3-in-1 Snowboard Jacket Winter Coats\",\n        \"price\": 56.99,\n        \"description\": \"Note:The Jackets is US standard size, Please choose size as your usual wear Material: 100% Polyester; Detachable Liner Fabric: Warm Fleece. Detachable Functional Liner: Skin Friendly, Lightweigt and Warm.Stand Collar Liner jacket, keep you warm in cold weather. Zippered Pockets: 2 Zippered Hand Pockets, 2 Zippered Pockets on Chest (enough to keep cards or keys)and 1 Hidden Pocket Inside.Zippered Hand Pockets and Hidden Pocket keep your things secure. Humanized Design: Adjustable and Detachable Hood and Adjustable cuff to prevent the wind and water,for a comfortable fit. 3 in 1 Detachable Design provide more convenience, you can separate the coat and inner as needed, or wear it together. It is suitable for different season and help you adapt to different climates\",\n        \"category\": \"women's clothing\",\n        \"image\": \"https://fakestoreapi.com/img/51Y5NI-I5jL._AC_UX679_t.png\",\n        \"rating\": {\n            \"rate\": 2.6,\n            \"count\": 235\n        }\n    },\n    {\n        \"id\": 16,\n        \"title\": \"Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket\",\n        \"price\": 29.95,\n        \"description\": \"100% POLYURETHANE(shell) 100% POLYESTER(lining) 75% POLYESTER 25% COTTON (SWEATER), Faux leather material for style and comfort / 2 pockets of front, 2-For-One Hooded denim style faux leather jacket, Button detail on waist / Detail stitching at sides, HAND WASH ONLY / DO NOT BLEACH / LINE DRY / DO NOT IRON\",\n        \"category\": \"women's clothing\",\n        \"image\": \"https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_t.png\",\n        \"rating\": {\n            \"rate\": 2.9,\n            \"count\": 340\n        }\n    },\n    {\n        \"id\": 17,\n        \"title\": \"Rain Jacket Women Windbreaker Striped Climbing Raincoats\",\n        \"price\": 39.99,\n        \"description\": \"Lightweight perfet for trip or casual wear---Long sleeve with hooded, adjustable drawstring waist design. Button and zipper front closure raincoat, fully stripes Lined and The Raincoat has 2 side pockets are a good size to hold all kinds of things, it covers the hips, and the hood is generous but doesn't overdo it.Attached Cotton Lined Hood with Adjustable Drawstrings give it a real styled look.\",\n        \"category\": \"women's clothing\",\n        \"image\": \"https://fakestoreapi.com/img/71HblAHs5xL._AC_UY879_-2t.png\",\n        \"rating\": {\n            \"rate\": 3.8,\n            \"count\": 679\n        }\n    },\n    {\n        \"id\": 18,\n        \"title\": \"MBJ Women's Solid Short Sleeve Boat Neck V \",\n        \"price\": 9.85,\n        \"description\": \"95% RAYON 5% SPANDEX, Made in USA or Imported, Do Not Bleach, Lightweight fabric with great stretch for comfort, Ribbed on sleeves and neckline / Double stitching on bottom hem\",\n        \"category\": \"women's clothing\",\n        \"image\": \"https://fakestoreapi.com/img/71z3kpMAYsL._AC_UY879_t.png\",\n        \"rating\": {\n            \"rate\": 4.7,\n            \"count\": 130\n        }\n    },\n    {\n        \"id\": 19,\n        \"title\": \"Opna Women's Short Sleeve Moisture\",\n        \"price\": 7.95,\n        \"description\": \"100% Polyester, Machine wash, 100% cationic polyester interlock, Machine Wash & Pre Shrunk for a Great Fit, Lightweight, roomy and highly breathable with moisture wicking fabric which helps to keep moisture away, Soft Lightweight Fabric with comfortable V-neck collar and a slimmer fit, delivers a sleek, more feminine silhouette and Added Comfort\",\n        \"category\": \"women's clothing\",\n        \"image\": \"https://fakestoreapi.com/img/51eg55uWmdL._AC_UX679_t.png\",\n        \"rating\": {\n            \"rate\": 4.5,\n            \"count\": 146\n        }\n    },\n    {\n        \"id\": 20,\n        \"title\": \"DANVOUY Womens T Shirt Casual Cotton Short\",\n        \"price\": 12.99,\n        \"description\": \"95%Cotton,5%Spandex, Features: Casual, Short Sleeve, Letter Print,V-Neck,Fashion Tees, The fabric is soft and has some stretch., Occasion: Casual/Office/Beach/School/Home/Street. Season: Spring,Summer,Autumn,Winter.\",\n        \"category\": \"women's clothing\",\n        \"image\": \"https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_t.png\",\n        \"rating\": {\n            \"rate\": 3.6,\n            \"count\": 145\n        }\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "TC_PROD_02 — GET /products/{id} (Valid ID)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", () => {\r",
+                  "    pm.expect(pm.response.json()).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Product has all required fields with correct types\", () => {\r",
+                  "    const p = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(p.id).to.be.a(\"number\");\r",
+                  "    pm.expect(p.title).to.be.a(\"string\");\r",
+                  "    pm.expect(p.price).to.be.a(\"number\");\r",
+                  "    pm.expect(p.description).to.be.a(\"string\");\r",
+                  "    pm.expect(p.category).to.be.a(\"string\");\r",
+                  "    pm.expect(p.image).to.be.a(\"string\");\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/products/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_PROD_02 — GET /products/{id} (Valid ID)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/products/1",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "products",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 17:11:15 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"16d-ryVvNeDR+OwaJd+i2vi/OPo/G4Y\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ZlrGZxXYMDQR27LLuxQOg31J1BV2cSCS9XC8PJ5k%2BYTC6rPm98yB0%2FakcB7Nwlm1DQyxNzmOZt3%2F6%2F0r%2BlFlYtCZ0VUxx0yGAY3Bulm%2B5jrxkRyptKWbmcFJ\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c521b9e7c8e6858-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"title\": \"Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops\",\n    \"price\": 109.95,\n    \"description\": \"Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday\",\n    \"category\": \"men's clothing\",\n    \"image\": \"https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png\",\n    \"rating\": {\n        \"rate\": 3.9,\n        \"count\": 120\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_PROD_03 — GET /products/{id} (Non-existing ID)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is empty or error message\", () => {\r",
+                  "    const res = pm.response.text();\r",
+                  "    pm.expect(res === \"\" || typeof res === \"string\").to.be.true;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/products/9999",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products",
+                "9999"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_PROD_03 — GET /products/{id} (Non-existing ID)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/products/9999",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "products",
+                    "9999"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 17:59:09 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=PEiBNvBKYbkzyxVG19hqSnmiGEiRze%2BAlHKbwDW%2BRquHYyPPDIH2s2sT1NNmIdEaacyRvEGMVMNIE2bj5NsdmE%2Fbl%2FCs7kKiURt0aVnAMjaONyTA6pog6WD%2BTM8%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c5261c93922756c-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        },
+        {
+          "name": "TC_PROD_04 — POST /products (Add new product)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", () => {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response contains new product with ID\", () => {\r",
+                  "    const p = pm.response.json();\r",
+                  "    pm.expect(p).to.be.an(\"object\");\r",
+                  "    pm.expect(p).to.have.property(\"id\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response data matches request payload\", () => {\r",
+                  "    const p = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(p.title).to.eql(\"Test Product\");\r",
+                  "    pm.expect(p.price).to.eql(99.99);\r",
+                  "    pm.expect(p.description).to.eql(\"Test description\");\r",
+                  "    pm.expect(p.category).to.eql(\"electronics\");\r",
+                  "    pm.expect(p.image).to.eql(\"https://example.com/image.png\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Field data types are valid\", () => {\r",
+                  "    const p = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(p.id).to.be.a(\"number\");\r",
+                  "    pm.expect(p.title).to.be.a(\"string\");\r",
+                  "    pm.expect(p.price).to.be.a(\"number\");\r",
+                  "    pm.expect(p.description).to.be.a(\"string\");\r",
+                  "    pm.expect(p.category).to.be.a(\"string\");\r",
+                  "    pm.expect(p.image).to.be.a(\"string\");\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Test Product\",\r\n  \"price\": 99.99,\r\n  \"description\": \"Test description\",\r\n  \"category\": \"electronics\",\r\n  \"image\": \"https://example.com/image.png\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/products",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_PROD_04 — POST /products (Add new product)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Test Product\",\r\n  \"price\": 99.99,\r\n  \"description\": \"Test description\",\r\n  \"category\": \"electronics\",\r\n  \"image\": \"https://example.com/image.png\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/products",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "products"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 17:28:10 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "144"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"90-2ST6HLF1IAmY0BHK6GB8MIi7ymQ\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Z8puhAV4r6JFzr1madKrQE5U0nWLgVoEj6K6RaZBTgfmxPCpFKyT0SnyPsrumjlnLWcQ4TNTJG%2F3ij3cxnVKB1drGgsHWwzcn%2Fo9i1v9n5g%3D\"}]}"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c523467ae9bae24-HKG"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 21,\n    \"title\": \"Test Product\",\n    \"price\": 99.99,\n    \"description\": \"Test description\",\n    \"image\": \"https://example.com/image.png\",\n    \"category\": \"electronics\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_PROD_05 — POST /products (Missing fields)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message returned\", () => {\r",
+                  "    pm.expect(pm.response.text()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Only Title\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/products",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_PROD_05 — POST /products (Missing fields)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Only Title\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/products",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "products"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 17:30:47 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "30"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"1e-GAKSEfqcbUFz+kbeUulCpjUn+7k\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=HaM0tlcHX7YYXl8%2BHPNaroc7gPS38%2B9CWzWDX6R9AGW4WzhEszSBX%2BgmsjZ91eQIBFX843UEpB9pCbq73pxOAR0IkXspGWrhh4AlKgMv%2F2Qh8Qhox1HbT4nS\"}]}"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c52383b7f6d6878-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 21,\n    \"title\": \"Only Title\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_PROD_06 — PUT /products/{id} (Update product)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Product updated successfully\", () => {\r",
+                  "    const p = pm.response.json();\r",
+                  "    pm.expect(p.title).to.eql(\"Updated Title\");\r",
+                  "    pm.expect(p.price).to.eql(150);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Updated Title\",\r\n  \"price\": 150\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/products/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_PROD_06 — PUT /products/{id} (Update product)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Updated Title\",\r\n  \"price\": 150\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/products/1",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "products",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 17:37:23 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"2c-I2K0GDfVmVfMR0m//uK951bIag0\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=CE3XVtVj%2BZ7A3D3xWhnT8e%2BaOrWwlkVerQX6hGvM8ArROTSvaeqfN%2F%2FXoQpNbxm3vZU8rwRFhDCxQM70uDKO%2B6B1ZF%2B2xvK9sz5zJjhEhlz8rvfzzSxX6ELhypo%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c5241eb2de0af31-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"title\": \"Updated Title\",\n    \"price\": 150\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_PROD_07 — PUT invalid product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Updated Title\"\r\n}\r\n"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/products/9999",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products",
+                "9999"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_PROD_07 — PUT invalid product",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Updated Title\"\r\n}\r\n"
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/products/9999",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "products",
+                    "9999"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 17:43:23 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"b-a5jfHx+j/oFUxTgIBR5mZiwRMac\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=BofX1%2BARwNP9eSHo3Qh9OQRbPKpLXoQGqch2BQnGLFDxxppWQ9OEhczJc0sajPFw3245jzN3SINu6C52jMxEtZysijKQnp0hHkbetQJOvNLI209D6QfyCqjLXz0%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c524ab15d20c4ee-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 9999\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_PROD_08 — DELETE /products/{id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", () => {\r",
+                  "    pm.expect(pm.response.json()).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Product contains all mandatory fields\", () => {\r",
+                  "    const p = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(p).to.have.property(\"id\");\r",
+                  "    pm.expect(p).to.have.property(\"title\");\r",
+                  "    pm.expect(p).to.have.property(\"price\");\r",
+                  "    pm.expect(p).to.have.property(\"description\");\r",
+                  "    pm.expect(p).to.have.property(\"category\");\r",
+                  "    pm.expect(p).to.have.property(\"image\");\r",
+                  "    pm.expect(p).to.have.property(\"rating\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Rating object contains rate and count\", () => {\r",
+                  "    const rating = pm.response.json().rating;\r",
+                  "\r",
+                  "    pm.expect(rating).to.be.an(\"object\");\r",
+                  "    pm.expect(rating).to.have.property(\"rate\");\r",
+                  "    pm.expect(rating).to.have.property(\"count\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Field data types are valid\", () => {\r",
+                  "    const p = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(p.id).to.be.a(\"number\");\r",
+                  "    pm.expect(p.title).to.be.a(\"string\");\r",
+                  "    pm.expect(p.price).to.be.a(\"number\");\r",
+                  "    pm.expect(p.description).to.be.a(\"string\");\r",
+                  "    pm.expect(p.category).to.be.a(\"string\");\r",
+                  "    pm.expect(p.image).to.be.a(\"string\");\r",
+                  "    pm.expect(p.rating.rate).to.be.a(\"number\");\r",
+                  "    pm.expect(p.rating.count).to.be.a(\"number\");\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Updated Title\"\r\n}\r\n"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/products/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_PROD_08 — DELETE /products/{id}",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Updated Title\"\r\n}\r\n"
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/products/1",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "products",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 17:50:35 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"16d-ryVvNeDR+OwaJd+i2vi/OPo/G4Y\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=fb%2BWvYhh%2BL%2FAvlmM1zruJLkb3vaFuG0cQ4MGlvquDrLKNZQpUMF9cgWggLvMgI5ShqZgmYDj5ClSg1JnuW%2BJy0l%2B7E4F97xVaXnaPz2K9568N1avInKOZddXKFI%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c52553f7d6ae389-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"title\": \"Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops\",\n    \"price\": 109.95,\n    \"description\": \"Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday\",\n    \"category\": \"men's clothing\",\n    \"image\": \"https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png\",\n    \"rating\": {\n        \"rate\": 3.9,\n        \"count\": 120\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_PROD_09 — DELETE non-existing product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Updated Title\"\r\n}\r\n"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/products/9876",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products",
+                "9876"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_PROD_09 — DELETE non-existing product",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Updated Title\"\r\n}\r\n"
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/products/9876",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "products",
+                    "9876"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 17:54:32 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=KxcGtCTlaYBmRnf1suvvIVagkaeGP8EpOVTG4u1MY7IbNLatbRO4aXZAI3J4K8Za2yaUC3JWBBjb84mWMUZry%2BEkLJcnRFDuNbrDrLqijdacJow3x8gtFfFi5VA%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c525b09b98cf277-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Carts API Test Cases",
+      "item": [
+        {
+          "name": "TC_CART_01 — POST /carts (Create new cart)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", () => {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is a cart object with id\", () => {\r",
+                  "    const cart = pm.response.json();\r",
+                  "    pm.expect(cart).to.be.an(\"object\");\r",
+                  "    pm.expect(cart).to.have.property(\"id\").that.is.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Products array is valid\", () => {\r",
+                  "    const cart = pm.response.json();\r",
+                  "    pm.expect(cart.products).to.be.an(\"array\");\r",
+                  "    pm.expect(cart.products.length).to.be.greaterThan(0);\r",
+                  "\r",
+                  "    cart.products.forEach(p => {\r",
+                  "        pm.expect(p.productId).to.be.a(\"number\");\r",
+                  "        pm.expect(p.quantity).to.be.a(\"number\");\r",
+                  "        pm.expect(p.quantity).to.be.greaterThan(0);\r",
+                  "    });\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": 1,\r\n  \"date\": \"2026-01-28\",\r\n  \"products\": [\r\n    {\r\n      \"productId\": 1,\r\n      \"quantity\": 2\r\n    }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/carts",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "carts"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_CART_01 — POST /carts (Create new cart)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"userId\": 1,\r\n  \"date\": \"2026-01-28\",\r\n  \"products\": [\r\n    {\r\n      \"productId\": 1,\r\n      \"quantity\": 2\r\n    }\r\n  ]\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/carts",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "carts"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 17:59:56 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "82"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"52-HtY68BUqrb9fZMAPmTMF9u+Mv2Y\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=A81y3W2Sf%2BxkgOEvxJdJRw9o5cWIZeRQ%2B9owUNnehxpcnMnfQ7D5Meoh1HpXjdyiItLL2rvniacAhi2zLgIiJVeP0G3TYXkFcsOJqhjW90KfpYH1ZM1qh7LrkoQ%3D\"}]}"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c5262ee0c63756c-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 11,\n    \"userId\": 1,\n    \"date\": \"2026-01-28\",\n    \"products\": [\n        {\n            \"productId\": 1,\n            \"quantity\": 2\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_CART_02 — GET /carts/{id} (Valid ID)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response contains cart details\", () => {\r",
+                  "    const cart = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(cart.id).to.be.a(\"number\");\r",
+                  "    pm.expect(cart.userId).to.be.a(\"number\");\r",
+                  "    pm.expect(cart.products).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Each product has productId and quantity\", () => {\r",
+                  "    pm.response.json().products.forEach(p => {\r",
+                  "        pm.expect(p.productId).to.be.a(\"number\");\r",
+                  "        pm.expect(p.quantity).to.be.a(\"number\");\r",
+                  "    });\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/carts/7",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "carts",
+                "7"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_CART_02 — GET /carts/{id} (Valid ID)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/carts/7",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "carts",
+                    "7"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:01:45 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"68-YEcOUKT7sA0Ybxu9AanEdP3h1to\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=0fVeptcfA6l%2F64SDmGHdrvB8uG0rkzJAQl1DucWOdYJwNy8hctfD9wriK5AZmH07lh7m44JxmpBJ3G9oNvDuYJeXEHix0DFPCJetJcxNrIYjRCSPNdOC1ehOiu4%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c5265989fff0901-HKG"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 7,\n    \"userId\": 8,\n    \"date\": \"2020-03-01T00:00:00.000Z\",\n    \"products\": [\n        {\n            \"productId\": 18,\n            \"quantity\": 1\n        }\n    ],\n    \"__v\": 0\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_CART_03 — GET /carts/{id} (Invalid ID)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is empty or error message\", () => {\r",
+                  "    const body = pm.response.text();\r",
+                  "    pm.expect(body === \"\" || typeof body === \"string\").to.be.true;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/carts/967",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "carts",
+                "967"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_CART_03 — GET /carts/{id} (Invalid ID)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/carts/967",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "carts",
+                    "967"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:02:50 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"4-K+iMpCQsduglOsYkdIUQZQMtaDM\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=4aQKfWg%2BQ7N%2FsxpG%2F%2FdhUmo9eMsOzdzNkIYKv64dS1OWVK7DuaDZM3%2BPOI2cY7Vs%2BA%2B9Skj1t%2Bs2tw7bfJ8vNAKmCnGfXXG2dHllsEPhab0hyOOS5mh5yqoJ0a0%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c526730d98e06a7-HKG"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "null"
+            }
+          ]
+        },
+        {
+          "name": "TC_CART_04 — PUT /carts/{id} (Update cart)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Cart quantity updated\", () => {\r",
+                  "    const cart = pm.response.json();\r",
+                  "    const product = cart.products.find(p => p.productId === 1);\r",
+                  "    pm.expect(product).to.have.property(\"quantity\");\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"products\": [\r\n    {\r\n      \"productId\": 1,\r\n      \"quantity\": 3\r\n    }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/carts/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "carts",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_CART_04 — PUT /carts/{id} (Update cart)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"products\": [\r\n    {\r\n      \"productId\": 1,\r\n      \"quantity\": 3\r\n    }\r\n  ]\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/carts/1",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "carts",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:12:00 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"a1-wvAyaNKAHffOoZd5/I4wHuNFvSs\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=LwYOMUw9e8RpUCxAGv920bsDULF6LfunRKacixFDYfmwL2Xaga6PozHn7W0Mv5VqS8Rmzklt1TutAyszNaJW9OSqwXkqAXHftiwkN4Mf%2Fcnfqm28R7gz06s4Ea0%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c52749dbac02b12-HKG"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"userId\": 1,\n    \"date\": \"2020-03-02T00:00:00.000Z\",\n    \"products\": [\n        {\n            \"productId\": 1,\n            \"quantity\": 4\n        },\n        {\n            \"productId\": 2,\n            \"quantity\": 1\n        },\n        {\n            \"productId\": 3,\n            \"quantity\": 6\n        }\n    ],\n    \"__v\": 0\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_CART_05 — PUT invalid cart ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message returned\", () => {\r",
+                  "    pm.expect(pm.response.text()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "file",
+              "file": {}
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/carts/9934",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "carts",
+                "9934"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_CART_05 — PUT invalid cart ID",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "file",
+                  "file": {},
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/carts/9934",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "carts",
+                    "9934"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:14:15 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"35-uIupXaOc27hjDe4Zj/0bJpJDqow\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=VVjpIW122%2FSeOvJcQf6VWqFQsLeXcnc2VXmD%2Bbs4Qe4vEXh%2BE7u1rxpT%2Fg8Gaq0KW7VqAfCEqQtPVSvvpHv8Nnj0s3dp%2Fu60JBF9AvVOiuKeiOBfHNxNZZYoJjg%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c5277e6bf09b1e6-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 9934,\n    \"products\": [\n        {\n            \"productId\": 1,\n            \"quantity\": 3\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_CART_06 — DELETE /carts/{id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Deleted cart response received\", () => {\r",
+                  "    pm.expect(pm.response.json()).to.be.an(\"object\");\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/carts/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "carts",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_CART_06 — DELETE /carts/{id}",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/carts/1",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "carts",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:28:13 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"a1-wvAyaNKAHffOoZd5/I4wHuNFvSs\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=wbNJ5bOeATa3WuvA1gqQ9PBP3SMS9oXWTv7iSbGof1iIJgZtnHj6a%2B%2BUOmzSEANMiP2cnjZEi4v6XVOsNf4%2BIxHyIKFcbv%2F8RKk%2FysXkTVezLMZhJXkEg1ktB0I%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c528c60a889fca6-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"userId\": 1,\n    \"date\": \"2020-03-02T00:00:00.000Z\",\n    \"products\": [\n        {\n            \"productId\": 1,\n            \"quantity\": 4\n        },\n        {\n            \"productId\": 2,\n            \"quantity\": 1\n        },\n        {\n            \"productId\": 3,\n            \"quantity\": 6\n        }\n    ],\n    \"__v\": 0\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Users API Test Cases",
+      "item": [
+        {
+          "name": "TC_USER_01 — GET /users (Get all users)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an array of users\", () => {\r",
+                  "    const users = pm.response.json();\r",
+                  "    pm.expect(users).to.be.an(\"array\");\r",
+                  "    pm.expect(users.length).to.be.greaterThan(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Each user has mandatory fields with correct type\", () => {\r",
+                  "    const users = pm.response.json();\r",
+                  "    users.forEach(user => {\r",
+                  "        pm.expect(user).to.have.property(\"id\").that.is.a(\"number\");\r",
+                  "\r",
+                  "        // Name object\r",
+                  "        pm.expect(user).to.have.property(\"name\").that.is.an(\"object\");\r",
+                  "        pm.expect(user.name).to.have.property(\"firstname\").that.is.a(\"string\");\r",
+                  "        pm.expect(user.name).to.have.property(\"lastname\").that.is.a(\"string\");\r",
+                  "\r",
+                  "        pm.expect(user).to.have.property(\"username\").that.is.a(\"string\");\r",
+                  "        pm.expect(user).to.have.property(\"email\").that.is.a(\"string\");\r",
+                  "\r",
+                  "        // Address object\r",
+                  "        pm.expect(user).to.have.property(\"address\").that.is.an(\"object\");\r",
+                  "        pm.expect(user.address).to.have.property(\"city\").that.is.a(\"string\");\r",
+                  "        pm.expect(user.address).to.have.property(\"street\").that.is.a(\"string\");\r",
+                  "        pm.expect(user.address).to.have.property(\"number\").that.is.a(\"number\");\r",
+                  "        pm.expect(user.address).to.have.property(\"zipcode\").that.is.a(\"string\");\r",
+                  "\r",
+                  "        // Geolocation\r",
+                  "        pm.expect(user.address).to.have.property(\"geolocation\").that.is.an(\"object\");\r",
+                  "        pm.expect(user.address.geolocation).to.have.property(\"lat\").that.is.a(\"string\");\r",
+                  "        pm.expect(user.address.geolocation).to.have.property(\"long\").that.is.a(\"string\");\r",
+                  "\r",
+                  "        // Phone and version\r",
+                  "        pm.expect(user).to.have.property(\"phone\").that.is.a(\"string\");\r",
+                  "        pm.expect(user).to.have.property(\"__v\").that.is.a(\"number\");\r",
+                  "    });\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/users",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_USER_01 — GET /users (Get all users)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/users",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:43:12 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"bae-Vi0JNVg0EAD6LcGk4v18ASK0bgA\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=QQ4KBm7TuXIv8mxAg75j%2FViP2XBeUwsnrvCb5bV%2BVyOK%2FyU2lr%2B1CEF5jM8uj1frvOTwM3RpcJzwXeSb3AaMGUtQLuDZzws3rYZR5v9omQ9PQNgrzB68mEyA8S0%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c52a24f3f6f04e8-HKG"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"address\": {\n            \"geolocation\": {\n                \"lat\": \"-37.3159\",\n                \"long\": \"81.1496\"\n            },\n            \"city\": \"kilcoole\",\n            \"street\": \"new road\",\n            \"number\": 7682,\n            \"zipcode\": \"12926-3874\"\n        },\n        \"id\": 1,\n        \"email\": \"john@gmail.com\",\n        \"username\": \"johnd\",\n        \"password\": \"m38rmF$\",\n        \"name\": {\n            \"firstname\": \"john\",\n            \"lastname\": \"doe\"\n        },\n        \"phone\": \"1-570-236-7033\",\n        \"__v\": 0\n    },\n    {\n        \"address\": {\n            \"geolocation\": {\n                \"lat\": \"-37.3159\",\n                \"long\": \"81.1496\"\n            },\n            \"city\": \"kilcoole\",\n            \"street\": \"Lovers Ln\",\n            \"number\": 7267,\n            \"zipcode\": \"12926-3874\"\n        },\n        \"id\": 2,\n        \"email\": \"morrison@gmail.com\",\n        \"username\": \"mor_2314\",\n        \"password\": \"83r5^_\",\n        \"name\": {\n            \"firstname\": \"david\",\n            \"lastname\": \"morrison\"\n        },\n        \"phone\": \"1-570-236-7033\",\n        \"__v\": 0\n    },\n    {\n        \"address\": {\n            \"geolocation\": {\n                \"lat\": \"40.3467\",\n                \"long\": \"-30.1310\"\n            },\n            \"city\": \"Cullman\",\n            \"street\": \"Frances Ct\",\n            \"number\": 86,\n            \"zipcode\": \"29567-1452\"\n        },\n        \"id\": 3,\n        \"email\": \"kevin@gmail.com\",\n        \"username\": \"kevinryan\",\n        \"password\": \"kev02937@\",\n        \"name\": {\n            \"firstname\": \"kevin\",\n            \"lastname\": \"ryan\"\n        },\n        \"phone\": \"1-567-094-1345\",\n        \"__v\": 0\n    },\n    {\n        \"address\": {\n            \"geolocation\": {\n                \"lat\": \"50.3467\",\n                \"long\": \"-20.1310\"\n            },\n            \"city\": \"San Antonio\",\n            \"street\": \"Hunters Creek Dr\",\n            \"number\": 6454,\n            \"zipcode\": \"98234-1734\"\n        },\n        \"id\": 4,\n        \"email\": \"don@gmail.com\",\n        \"username\": \"donero\",\n        \"password\": \"ewedon\",\n        \"name\": {\n            \"firstname\": \"don\",\n            \"lastname\": \"romer\"\n        },\n        \"phone\": \"1-765-789-6734\",\n        \"__v\": 0\n    },\n    {\n        \"address\": {\n            \"geolocation\": {\n                \"lat\": \"40.3467\",\n                \"long\": \"-40.1310\"\n            },\n            \"city\": \"san Antonio\",\n            \"street\": \"adams St\",\n            \"number\": 245,\n            \"zipcode\": \"80796-1234\"\n        },\n        \"id\": 5,\n        \"email\": \"derek@gmail.com\",\n        \"username\": \"derek\",\n        \"password\": \"jklg*_56\",\n        \"name\": {\n            \"firstname\": \"derek\",\n            \"lastname\": \"powell\"\n        },\n        \"phone\": \"1-956-001-1945\",\n        \"__v\": 0\n    },\n    {\n        \"address\": {\n            \"geolocation\": {\n                \"lat\": \"20.1677\",\n                \"long\": \"-10.6789\"\n            },\n            \"city\": \"el paso\",\n            \"street\": \"prospect st\",\n            \"number\": 124,\n            \"zipcode\": \"12346-0456\"\n        },\n        \"id\": 6,\n        \"email\": \"david_r@gmail.com\",\n        \"username\": \"david_r\",\n        \"password\": \"3478*#54\",\n        \"name\": {\n            \"firstname\": \"david\",\n            \"lastname\": \"russell\"\n        },\n        \"phone\": \"1-678-345-9856\",\n        \"__v\": 0\n    },\n    {\n        \"address\": {\n            \"geolocation\": {\n                \"lat\": \"10.3456\",\n                \"long\": \"20.6419\"\n            },\n            \"city\": \"fresno\",\n            \"street\": \"saddle st\",\n            \"number\": 1342,\n            \"zipcode\": \"96378-0245\"\n        },\n        \"id\": 7,\n        \"email\": \"miriam@gmail.com\",\n        \"username\": \"snyder\",\n        \"password\": \"f238&@*$\",\n        \"name\": {\n            \"firstname\": \"miriam\",\n            \"lastname\": \"snyder\"\n        },\n        \"phone\": \"1-123-943-0563\",\n        \"__v\": 0\n    },\n    {\n        \"address\": {\n            \"geolocation\": {\n                \"lat\": \"50.3456\",\n                \"long\": \"10.6419\"\n            },\n            \"city\": \"mesa\",\n            \"street\": \"vally view ln\",\n            \"number\": 1342,\n            \"zipcode\": \"96378-0245\"\n        },\n        \"id\": 8,\n        \"email\": \"william@gmail.com\",\n        \"username\": \"hopkins\",\n        \"password\": \"William56$hj\",\n        \"name\": {\n            \"firstname\": \"william\",\n            \"lastname\": \"hopkins\"\n        },\n        \"phone\": \"1-478-001-0890\",\n        \"__v\": 0\n    },\n    {\n        \"address\": {\n            \"geolocation\": {\n                \"lat\": \"40.12456\",\n                \"long\": \"20.5419\"\n            },\n            \"city\": \"miami\",\n            \"street\": \"avondale ave\",\n            \"number\": 345,\n            \"zipcode\": \"96378-0245\"\n        },\n        \"id\": 9,\n        \"email\": \"kate@gmail.com\",\n        \"username\": \"kate_h\",\n        \"password\": \"kfejk@*_\",\n        \"name\": {\n            \"firstname\": \"kate\",\n            \"lastname\": \"hale\"\n        },\n        \"phone\": \"1-678-456-1934\",\n        \"__v\": 0\n    },\n    {\n        \"address\": {\n            \"geolocation\": {\n                \"lat\": \"30.24788\",\n                \"long\": \"-20.545419\"\n            },\n            \"city\": \"fort wayne\",\n            \"street\": \"oak lawn ave\",\n            \"number\": 526,\n            \"zipcode\": \"10256-4532\"\n        },\n        \"id\": 10,\n        \"email\": \"jimmie@gmail.com\",\n        \"username\": \"jimmie_k\",\n        \"password\": \"klein*#%*\",\n        \"name\": {\n            \"firstname\": \"jimmie\",\n            \"lastname\": \"klein\"\n        },\n        \"phone\": \"1-104-001-4567\",\n        \"__v\": 0\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "TC_USER_02 — GET /users/{id} (Valid ID)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is a user object with correct fields\", () => {\r",
+                  "    const user = pm.response.json();\r",
+                  "\r",
+                  "    // Basic fields\r",
+                  "    pm.expect(user).to.have.property(\"id\").that.is.a(\"number\");\r",
+                  "    pm.expect(user).to.have.property(\"username\").that.is.a(\"string\");\r",
+                  "    pm.expect(user).to.have.property(\"email\").that.is.a(\"string\");\r",
+                  "    pm.expect(user).to.have.property(\"password\").that.is.a(\"string\");\r",
+                  "    pm.expect(user).to.have.property(\"phone\").that.is.a(\"string\");\r",
+                  "    pm.expect(user).to.have.property(\"__v\").that.is.a(\"number\");\r",
+                  "\r",
+                  "    // Name object\r",
+                  "    pm.expect(user).to.have.property(\"name\").that.is.an(\"object\");\r",
+                  "    pm.expect(user.name).to.have.property(\"firstname\").that.is.a(\"string\");\r",
+                  "    pm.expect(user.name).to.have.property(\"lastname\").that.is.a(\"string\");\r",
+                  "\r",
+                  "    // Address object\r",
+                  "    pm.expect(user).to.have.property(\"address\").that.is.an(\"object\");\r",
+                  "    pm.expect(user.address).to.have.property(\"city\").that.is.a(\"string\");\r",
+                  "    pm.expect(user.address).to.have.property(\"street\").that.is.a(\"string\");\r",
+                  "    pm.expect(user.address).to.have.property(\"number\").that.is.a(\"number\");\r",
+                  "    pm.expect(user.address).to.have.property(\"zipcode\").that.is.a(\"string\");\r",
+                  "\r",
+                  "    // Geolocation inside address\r",
+                  "    pm.expect(user.address).to.have.property(\"geolocation\").that.is.an(\"object\");\r",
+                  "    pm.expect(user.address.geolocation).to.have.property(\"lat\").that.is.a(\"string\");\r",
+                  "    pm.expect(user.address.geolocation).to.have.property(\"long\").that.is.a(\"string\");\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/users/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_USER_02 — GET /users/{id} (Valid ID)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/users/1",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:45:22 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"120-HNMhv14aQeBJetA9fBvavCZ+gdk\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=xhhSyuIVZNEv0BHCsVXrJXYyGvzkA8yrNz618lvIm2MPZhtAcOxhff7HQyItpG9QXaCl%2FsfQZyBQs3uYXYG63aJpN%2FCs%2Fzip6Pb0xpakAby%2B3DJDZv1lIURh7ok%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c52a57d3d442821-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"address\": {\n        \"geolocation\": {\n            \"lat\": \"-37.3159\",\n            \"long\": \"81.1496\"\n        },\n        \"city\": \"kilcoole\",\n        \"street\": \"new road\",\n        \"number\": 7682,\n        \"zipcode\": \"12926-3874\"\n    },\n    \"id\": 1,\n    \"email\": \"john@gmail.com\",\n    \"username\": \"johnd\",\n    \"password\": \"m38rmF$\",\n    \"name\": {\n        \"firstname\": \"john\",\n        \"lastname\": \"doe\"\n    },\n    \"phone\": \"1-570-236-7033\",\n    \"__v\": 0\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_USER_03 — GET /users/{id} (Invalid ID)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is empty or error message\", () => {\r",
+                  "    const body = pm.response.text();\r",
+                  "    pm.expect(body === \"\" || typeof body === \"string\").to.be.true;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/users/9967",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "users",
+                "9967"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_USER_03 — GET /users/{id} (Invalid ID)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/users/9967",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "9967"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:46:23 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"4-K+iMpCQsduglOsYkdIUQZQMtaDM\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=jwyyhyU06AFE2pQxMFfhKFRR0jGWjEC1N7%2B3XPFH5okz9eEVSlNB9JFwg8YEW7Ac45nvXggt6B0LKZz2qb%2BfLqsy%2BzXdqlr%2BHGaf%2Byh%2BFl8BK%2BcQqenHIUITBUE%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c52a6f9cb3c04df-HKG"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "null"
+            }
+          ]
+        },
+        {
+          "name": "TC_USER_04 — POST /users (Add new user)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", () => {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Created user object has id\", () => {\r",
+                  "    const user = pm.response.json();\r",
+                  "    pm.expect(user).to.have.property(\"id\").that.is.a(\"number\");\r",
+                  "    pm.expect(user.name).to.eql(\"Test User\");\r",
+                  "    pm.expect(user.username).to.eql(\"testuser1\");\r",
+                  "    pm.expect(user.email).to.eql(\"testuser1@example.com\");\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test User\",\r\n  \"username\": \"testuser1\",\r\n  \"email\": \"testuser1@example.com\",\r\n  \"password\": \"Test@123\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/users",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_USER_04 — POST /users (Add new user)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Test User\",\r\n  \"username\": \"testuser1\",\r\n  \"email\": \"testuser1@example.com\",\r\n  \"password\": \"Test@123\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/users",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:48:54 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "8"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"8-h5EdGu1QmHe4OkjsU292jNzSLfE\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=m8g1TILEjtpOlSoO4LD0SPSreNPSgTikKJsQONltgUoR6SvDcZQvJhgwuYSZz%2BbIGhespCubQJDFznbJ9C594hzAB7mM4cV5ex90KZ0ZpeZmnQLpE7rTxIIIbvY%3D\"}]}"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c52aaaafcc73f22-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_USER_05 — POST /users (Missing fields)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message for missing fields\", () => {\r",
+                  "    pm.expect(pm.response.text()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"onlyUsername\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/users",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_USER_05 — POST /users (Missing fields)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"onlyUsername\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/users",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:53:11 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "9"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"9-hVv0cNJophUD7CGn+ZqXp8tVGo0\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=9h%2F255zKVOK3MypDWBZUMa22%2B5rIn4CD1DLlNDgrCGxNHMgm9P9il59AJLJL%2Fi1zLng5KqaghqqxoVIZxOEv2LlgmKMO%2F6mvQaMewBWawU%2B72y3isYFsSQSx\"}]}"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c52b0f2fb31dd53-HKG"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 11\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_USER_06 — PUT /users/{id} (Update user info)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User updated successfully\", () => {\r",
+                  "    const user = pm.response.json();\r",
+                  "    pm.expect(user.name).to.eql(\"Updated User\");\r",
+                  "    pm.expect(user.email).to.eql(\"updateduser@example.com\");\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Updated User\",\r\n  \"email\": \"updateduser@example.com\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/users/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_USER_06 — PUT /users/{id} (Update user info)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Updated User\",\r\n  \"email\": \"updateduser@example.com\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/users/1",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:57:03 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"39-XHVa24kqQaN8lxLPvfejsRMsVUU\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Qu44olDvoLzUZ8UqdETfAVi2UCndvFjy9JHUUHJwSdan0SyVkJvr48htgAZck2P31i%2F4vrnpQ3%2FO8aEsQ6zFmf5E82f2Sf3U%2FDvqM%2BcEartTnoNJMz%2Bj9DUO1oQ%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c52b69e5df0e2f7-HKG"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"name\": \"Updated User\",\n    \"email\": \"updateduser@example.com\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_USER_07 — DELETE /users/{id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Deleted user object returned\", () => {\r",
+                  "    const user = pm.response.json();\r",
+                  "    pm.expect(user).to.be.an(\"object\");\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/users/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_USER_07 — DELETE /users/{id}",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/users/1",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:57:46 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"120-HNMhv14aQeBJetA9fBvavCZ+gdk\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=B%2FLYmyCEP1v6bavvGP49SlDgc2yUDJ9gQTNoNknKIfoHfXQXEM8VMCUqsVYi3nbGsUhxSw9tZb4SuFSWUJKrjSBIrJss0ZsKZ68qXzD0FeXBSmnIPGDLcgvK7cI%3D\"}]}"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c52b7a80b03e2f7-HKG"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"address\": {\n        \"geolocation\": {\n            \"lat\": \"-37.3159\",\n            \"long\": \"81.1496\"\n        },\n        \"city\": \"kilcoole\",\n        \"street\": \"new road\",\n        \"number\": 7682,\n        \"zipcode\": \"12926-3874\"\n    },\n    \"id\": 1,\n    \"email\": \"john@gmail.com\",\n    \"username\": \"johnd\",\n    \"password\": \"m38rmF$\",\n    \"name\": {\n        \"firstname\": \"john\",\n        \"lastname\": \"doe\"\n    },\n    \"phone\": \"1-570-236-7033\",\n    \"__v\": 0\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Auth API Test Cases",
+      "item": [
+        {
+          "name": "TC_AUTH_01 — POST /auth/login (Valid Login)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful login status code\", () => {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response contains token\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res).to.have.property(\"token\");\r",
+                  "    pm.expect(res.token).to.be.a(\"string\");\r",
+                  "    pm.expect(res.token.length).to.be.greaterThan(10);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response contains user info if present\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    if (res.user) {\r",
+                  "        pm.expect(res.user.id).to.be.a(\"number\");\r",
+                  "        pm.expect(res.user.username).to.be.a(\"string\");\r",
+                  "    }\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"mor_2314\",\r\n  \"password\": \"83r5^_\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_AUTH_01 — POST /auth/login (Valid Login)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"mor_2314\",\r\n  \"password\": \"83r5^_\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/auth/login",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:36:15 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "152"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"98-SezZDm8/hJ7GsF0iAlMjIMVz4E8\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=9kSt0Fs1PYjvgkbiM993CjMBRxZxQ5sz6xEnwYfG2CwTnZTtHhrDfnmjBOzolGdeHGBp9fsI2UwO0WsqrR0uPyXvVcSYDh9PxSjGsIrQnkjaPA5KW2%2BoHhx2\"}]}"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c52982129107378-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsInVzZXIiOiJtb3JfMjMxNCIsImlhdCI6MTc2OTYyNTM3NX0.qkhzm6GCvYOSsze6_vSCMEFD_fZLr7Zyhl1mr3F6Cjo\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "TC_AUTH_02 — POST /auth/login (Invalid credentials)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", () => {\r",
+                  "    pm.response.to.have.status(401);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message returned\", () => {\r",
+                  "    pm.expect(pm.response.text()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"mor_2314\",\r\n  \"password\": \"wrongPassword\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_AUTH_02 — POST /auth/login (Invalid credentials)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"mor_2314\",\r\n  \"password\": \"wrongPassword\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/auth/login",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:37:53 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "text/html; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "33"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"21-kqEUlF5d6RRpf3XO8rj97canyAM\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=TNDrRoBftsJtQUCMkCk1TDVMEklvF94dxxUMHAJzjlgocsfp1dFCrQPsHmjjsHzwW9vW00Jiu8viSBWTulLPqaNb27OoYcNq2YkYfvci9AhWSIWgvIZO4Z%2FAUdA%3D\"}]}"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c529a86bea2986e-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "username or password is incorrect"
+            }
+          ]
+        },
+        {
+          "name": "TC_AUTH_03 — POST /auth/login (Missing fields)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message for missing fields\", () => {\r",
+                  "    pm.expect(pm.response.text()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"mor_2314\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "TC_AUTH_03 — POST /auth/login (Missing fields)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"mor_2314\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/auth/login",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 28 Jan 2026 18:39:11 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "text/html; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "53"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"35-rdWdMc+5t+Ebsw3LCVarsmPsFiQ\""
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=%2F1%2Ba577R40HYT9MsVnOXP8DHdqYZqK9bB4g8JTsJCI2wpvFErEs3FBhReD7OaeQb4NPffhJr54%2Fde0tz8XS7YqKHlhOYj2UT7JZSMB41uPBMnkZ%2FHaBM60vqd4A%3D\"}]}"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9c529c6c69133202-NRT"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "username and password are not provided in JSON format"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": ""
+    }
+  ]
+}
